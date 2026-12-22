@@ -67,10 +67,15 @@ figure{margin:0}
 .when{color:var(--soft);font-size:17px;padding-top:3px}
 .job h3 span{font-weight:400}
 .job p,.job ul{margin:10px 0 0}
-.job ul{padding-left:20px;max-width:66ch}.job li{margin:5px 0}
+.job ul{padding-left:20px;max-width:72ch}.job li{margin:5px 0}
 .edu{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;margin-top:64px;align-items:start}
 .edu h2{margin-bottom:22px}.edu h3{margin-top:24px}
-.tools{margin:18px 0 0}.tools div{margin-bottom:10px}.tools dt{font-weight:600}.tools dd{margin:0}
+.job .role{font-weight:500;font-size:19px;margin-top:4px}
+.job .used{font-size:16px;color:var(--soft);margin-top:14px}
+.skills{margin-top:72px}
+.skills dl{margin:26px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+.skills dl div{padding:16px 0;border-top:1px solid var(--line)}
+.skills dt{font:600 21px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;margin-bottom:4px}.skills dd{margin:0}
 
 /* posts */
 .posts{background:var(--red);color:#fff}
@@ -103,7 +108,7 @@ footer .btns a:hover{background:var(--ink);border-color:var(--ink);color:#fff}
 @media(max-width:600px){
  .wrap{padding:0 18px}.top figure{margin:0 -18px}.top figcaption{padding-left:18px;padding-right:18px}
  nav{gap:0 20px}
- .grid,.posts ul{grid-template-columns:minmax(0,1fr)}
+ .grid,.posts ul,.skills dl{grid-template-columns:minmax(0,1fr)}
  .job,.older dl div{grid-template-columns:minmax(0,1fr)}
  .next{grid-template-columns:96px minmax(0,1fr);gap:18px}
 }

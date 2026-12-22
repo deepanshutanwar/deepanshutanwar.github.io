@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
@@ -25,7 +25,7 @@
 <header class="top">
  <div class="wrap">
   <nav aria-label="Main">
-   <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#posts">Posts</a><a href="#contact">Contact</a>
+   <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#posts">Posts</a><a href="#contact">Contact</a>
    <a class="push" href="https://github.com/deepanshutanwar">GitHub</a><a href="https://www.linkedin.com/in/deepanshu-tanwar-b96896194/">LinkedIn</a>
   </nav>
   <div class="intro">
@@ -157,22 +157,50 @@
  <div class="wrap">
   <div class="head"><h2>Experience</h2></div>
   <div class="exp">
-   <div class="job"><div class="when">Jun to Sep 2026<br>San Jose, CA</div><div>
-    <h3>Micron Technology <span>SSD firmware engineer intern</span></h3>
-    <p>Wrote, debugged and validated SSD firmware in C. I also built an AI-assisted tool that checks whether the code still matches its design documents, which takes about 20 minutes a run.</p></div></div>
-   <div class="job"><div class="when">Oct 2025 to Dec 2026<br>Irvine, CA</div><div>
-    <h3>UC Irvine <span>Graduate researcher and grader</span></h3>
-    <p>Worked on an indoor rover in the IASL Lab, using ROS 2 on an NVIDIA Jetson with LiDAR, camera, IMU and wheel encoders. Graded Advanced C Programming, the C software project course and Electronics 1.</p></div></div>
-   <div class="job"><div class="when">Oct 2023 to Jul 2025<br>India</div><div>
-    <h3>ValetEZ <span>Embedded software engineer</span></h3>
-    <p>Took parking and EV charging products from concept to deployment, including over-the-air updates and fixes for devices already in the field.</p>
-    <ul><li>Boom barrier controller with Bluetooth and Wi-Fi</li><li>Ultrasonic parking sensors on a Wi-Fi mesh</li><li>RFID and NFC entry systems, including FASTag readers</li><li>1.1, 3.3 and 7.2 kW EV chargers</li></ul></div></div>
-   <div class="job"><div class="when">Jul 2021 to Oct 2023<br>India</div><div>
-    <h3>LocoNav <span>Hardware IoT consultant, then IoT solution engineer</span></h3>
-    <p>Integrated more than 50 GPS tracker models, plus fuel, load, RFID and temperature sensors, into a fleet platform. Supported customers and rollouts in over 10 countries.</p></div></div>
-   <div class="job"><div class="when">2019 to 2020<br>India</div><div>
+   <article class="job"><div class="when">Jun to Sep 2026<br>San Jose, CA</div><div>
+    <h3>Micron Technology</h3>
+    <p class="role">SSD firmware engineer intern</p>
+    <ul><li>Developed, debugged and validated SSD firmware in C.</li><li>Designed Design-Sync, a Claude Code agent that reviews pull requests against the design document, flags what the design is missing and keeps the two in sync. A full check takes about 20 minutes.</li><li>Learned SSD architecture: NAND page and block organization, wear leveling, and how NVMe commands flow over PCIe.</li></ul>
+    <p class="used"><strong>Worked with:</strong> C, NVMe, PCIe, NAND flash, Claude Code</p></div></article>
+   <article class="job"><div class="when">Mar to Dec 2026<br>Irvine, CA</div><div>
+    <h3>Cern Device</h3>
+    <p class="role">Project lead and embedded software engineer, with UC Irvine</p>
+    <ul><li>Led the team building a Class II wireless medical device, following FDA Design Controls (21 CFR Part 820) and ISO 13485.</li><li>Wrote the C/C++ firmware on Nordic nRF with Zephyr RTOS, including Bluetooth and secure data logging to flash.</li><li>Designed the low-power system around blood oxygen, temperature and pH sensors, with battery management that accounts for heat.</li><li>Built wireless and wired charging, and the 3D models for the case and charging station.</li><li>Ran sprint planning across firmware, hardware and regulatory work.</li></ul>
+    <p class="used"><strong>Worked with:</strong> Zephyr, nRF52, BLE, C/C++, 3D modeling</p></div></article>
+   <article class="job"><div class="when">Oct 2025 to Dec 2026<br>Irvine, CA</div><div>
+    <h3>UC Irvine</h3>
+    <p class="role">Graduate student researcher and grader</p>
+    <ul><li>Developed an autonomous indoor rover in the IASL Lab that combines 360° LiDAR, an RGB camera, an IMU and wheel encoders for mapping, localization and motion planning.</li><li>Graded Advanced C Programming, the C software engineering project course, and Electronics 1.</li></ul>
+    <p class="used"><strong>Worked with:</strong> ROS 2, NVIDIA Jetson Xavier, SLAM, Python, Linux</p></div></article>
+   <article class="job"><div class="when">Oct 2023 to Jul 2025<br>India</div><div>
+    <h3>ValetEZ</h3>
+    <p class="role">Embedded software engineer</p>
+    <p>Smart parking and EV charging products, from concept to live sites.</p>
+    <ul><li><strong>Cut the crash rate from 47% to 2%</strong> across more than 100 deployed sites handling over 10,000 transactions a day.</li><li>Built ESP32 parking sensors on a Wi-Fi mesh that watch 100+ slots in real time and cut wiring and infrastructure costs by 60%.</li><li>Added over-the-air updates and MQTT control to NFC and RFID readers, LED panels and EV chargers (1.1, 3.3 and 7.2 kW).</li><li>Wrote closed-loop motor control for automated boom barriers, with RF control for when the site is offline.</li><li>Brought up custom ESP32 boards and debugged them with JTAG, logic analyzers and oscilloscopes.</li><li>Traced crashes in six NFC readers that never failed on the bench to Wi-Fi drops that let SD card reads and writes overlap. One shared semaphore fixed it.</li></ul>
+    <p class="used"><strong>Worked with:</strong> ESP32, Wi-Fi mesh, MQTT, OTA, SQLite, RFID/NFC, JTAG</p></div></article>
+   <article class="job"><div class="when">Jul 2021 to Oct 2023<br>India</div><div>
+    <h3>LocoNav</h3>
+    <p class="role">Hardware IoT consultant, then IoT solution engineer</p>
+    <p>Hardware for a vehicle tracking platform.</p>
+    <ul><li>Wrote firmware and drivers that connect fuel sensors to GPS devices in <strong>2,400+ vehicles</strong>, over BLE, RS232, RS485 and UART.</li><li>Configured and tested 50+ GPS device models running in <strong>7,000+ vehicles</strong> across India, Africa, the UAE and Thailand.</li><li>Integrated RFID, 1-Wire devices and BLE beacons for tracking, access control and telemetry.</li><li>Worked directly with clients in more than 10 countries on requirements, rollouts and troubleshooting.</li></ul>
+    <p class="used"><strong>Worked with:</strong> GPS, BLE, RS232/RS485, UART, 1-Wire, RFID</p></div></article>
+   <article class="job"><div class="when">2019 to 2020<br>India</div><div>
     <h3>Internships</h3>
-    <p>Research assistant at MAIT, traffic signal electronics at Envoys Electronics, power plant control design at BHEL, and Arduino and NodeMCU projects at Kyrion Technologies.</p></div></div>
+    <ul><li><strong>Maharaja Agrasen Institute of Technology:</strong> research assistant on the women's safety device, which led to the IEEE paper.</li><li><strong>Envoys Electronics:</strong> microcontrollers and sensors in traffic signals and speed and red-light cameras.</li><li><strong>Bharat Heavy Electricals (BHEL):</strong> control scheme design for a thermal power plant.</li><li><strong>Kyrion Technologies:</strong> Arduino and NodeMCU projects with sensors, motors and Wi-Fi.</li></ul></div></article>
+  </div>
+
+  <div class="skills" id="skills">
+   <h2>Skills</h2>
+   <dl>
+    <div><dt>Languages</dt><dd>C, Embedded C, C++, Python</dd></div>
+    <div><dt>Microcontrollers and boards</dt><dd>ESP32, Nordic nRF, STM32, ARM Cortex-M, Raspberry Pi, NVIDIA Jetson</dd></div>
+    <div><dt>Operating systems</dt><dd>FreeRTOS, Zephyr, Linux, ROS and ROS 2</dd></div>
+    <div><dt>Firmware</dt><dd>Board and SoC bring-up, bootloaders, device drivers, interrupts, multithreading, memory management, OTA updates, low-power design</dd></div>
+    <div><dt>Wired protocols</dt><dd>I2C, SPI, UART, CAN, RS232, RS485, 1-Wire, PCIe, NVMe</dd></div>
+    <div><dt>Wireless and networking</dt><dd>BLE, UWB, Wi-Fi and Wi-Fi mesh, GSM, GPS, NFC and RFID, MQTT, WebSockets, HTTP, TCP/IP, UDP</dd></div>
+    <div><dt>Debugging and test</dt><dd>JTAG, SWD, logic analyzers, oscilloscopes, multimeters</dd></div>
+    <div><dt>Tools</dt><dd>ESP-IDF, STM32CubeIDE, CMake, GCC, Git, CI/CD, AWS, SQLite, Jira, Confluence</dd></div>
+   </dl>
   </div>
 
   <div class="edu">
@@ -184,13 +212,6 @@
     <h3>Maharaja Agrasen Institute of Technology, Delhi</h3>
     <p class="meta">B.Tech in Electronics and Communications Engineering, 2017 to 2021</p>
     <p>Hackathon finalist at Road Hero (IIT Delhi), ONE Hack-a-thon and Australia India ReHack in 2020, and an e-Yantra semifinalist (IIT Bombay) in 2018. I also danced with the college society, Funk In Motion, and won the group dance competition at BITS Pilani's Oasis festival.</p>
-    <h3>What I work with</h3>
-    <dl class="tools">
-     <div><dt>Languages</dt><dd>C, C++, Python</dd></div>
-     <div><dt>Chips and boards</dt><dd>ESP32, STM32, Nordic nRF52, Raspberry Pi, NVIDIA Jetson</dd></div>
-     <div><dt>Systems</dt><dd>Zephyr, FreeRTOS, embedded Linux, ROS and ROS 2</dd></div>
-     <div><dt>Wireless and buses</dt><dd>BLE, UWB, Wi-Fi mesh, MQTT, NFC and RFID, I2C, SPI, UART, CAN, RS232 and RS485</dd></div>
-    </dl>
    </div>
    <figure><img src="img/grad.jpg" width="800" height="945" loading="lazy" alt="Deepanshu in cap and gown on campus holding a UCI Alum sign"><figcaption>Graduation, December 2026.</figcaption></figure>
   </div>
