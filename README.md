@@ -1,5 +1,8 @@
 # deepanshutanwar.github.io
 
-My portfolio: https://deepanshutanwar.github.io
+My portfolio. Plain HTML and CSS, with two small scripts and no build step.
 
-Plain HTML and CSS, no build step. Edit `index.html` and push to update the site.
+- `index.html`: home page
+- `findcrow.html`, `cern-device.html`, `nav-stack.html`: project pages
+- `findcrow.js`: the interactive floor plan
+- `site.js`: plays the short clips while they are on screen

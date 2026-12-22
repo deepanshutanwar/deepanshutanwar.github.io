@@ -17,117 +17,125 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
+<script src="site.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
+<header class="bar"><div class="wrap">
+ <a class="name" href="./">Deepanshu Tanwar</a>
+ <nav aria-label="Main"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#posts">Posts</a><a href="#contact">Contact</a></nav>
+ <a class="cv" href="Deepanshu_Tanwar_Resume.pdf" download>Resume</a>
+</div></header>
 
-<header class="top">
- <div class="wrap">
-  <nav aria-label="Main">
-   <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#posts">Posts</a><a href="#contact">Contact</a>
-   <a class="push" href="https://github.com/deepanshutanwar">GitHub</a><a href="https://www.linkedin.com/in/deepanshu-tanwar-b96896194/">LinkedIn</a>
-  </nav>
-  <div class="intro">
-   <h1>Deepanshu Tanwar</h1>
-   <p class="lead">I'm an embedded software and firmware engineer. I love the challenge of making hardware and software work reliably together.</p>
-   <p class="now">I finished my master's in Embedded and Cyber-Physical Systems at UC Irvine in December 2026, after a summer on SSD firmware at Micron and four years building IoT products in India. I'm now looking for a full-time role in the US.</p>
-   <div class="btns"><a href="#projects">See what I've built</a><a href="Deepanshu_Tanwar_Resume.pdf" download>Download my resume</a><a href="https://www.linkedin.com/in/deepanshu-tanwar-b96896194/">Message me on LinkedIn</a></div>
-  </div>
-  <figure>
-   <img src="img/hero.jpg" width="768" height="1024" alt="Deepanshu in a UCI electronics lab, smiling down at the small quadcopter drone in his hands">
-   <figcaption>With the drone my team built at UCI. I had never flown one before.</figcaption>
-  </figure>
+<section class="hero">
+ <div class="intro">
+  <h1>Deepanshu Tanwar</h1>
+  <p class="lead">Embedded firmware engineer. I love the challenge of making hardware and software work reliably together.</p>
+  <p class="now">Five years across storage, medical devices, parking and EV charging, and vehicle tracking. I finished my master's at UC Irvine in December 2026 and I'm looking for a full-time role in the US.</p>
+  <div class="btns"><a href="#projects">See what I've built</a><a href="Deepanshu_Tanwar_Resume.pdf" download>Download my resume</a></div>
+  <p class="else"><a href="https://www.linkedin.com/in/deepanshu-tanwar-b96896194/">LinkedIn</a><a href="https://github.com/deepanshutanwar">GitHub</a></p>
  </div>
-</header>
+ <figure><img src="img/hero.jpg" width="768" height="1024" alt="Deepanshu in a UCI electronics lab, smiling down at the small quadcopter drone in his hands"></figure>
+</section>
+<section class="proof" aria-label="Selected results"><div class="wrap">
+ <a href="#valetez"><strong>47% to 2%</strong><span>Crash rate at 100+ live parking sites, after I fixed the database and tested the whole system. ValetEZ</span></a>
+ <a href="#loconav"><strong>2,400+ vehicles</strong><span>Running fuel sensor firmware and drivers I developed. LocoNav</span></a>
+ <a href="cern-device.html"><strong>Two awards</strong><span>For the medical device my team built in nine months. Cern Device and UC Irvine</span></a>
+</div></section>
 
 <main>
-<section id="projects">
+<section class="crow" id="projects">
  <div class="wrap">
-  <div class="head"><h2>Projects</h2></div>
-  <article class="lead-project">
-   <figure>
-    <img src="img/award-team.jpg" width="800" height="661" alt="Deepanshu, Shannon Moreno and Shubham Kanhere in front of their poster, holding the lit-up device prototype, the tablet app and a charging case">
-    <figcaption>Me, Shannon Moreno and Shubham Kanhere with the prototype and its app at the symposium.</figcaption>
-   </figure>
+  <div class="feature">
    <div>
-    <h3>A wireless medical device with Cern Device</h3>
-    <p class="meta">Project lead and embedded software engineer, March to December 2026</p>
-    <ul class="awards"><li><strong>1st place</strong>, People's Choice Award</li><li><strong>2nd place</strong>, Best Project Award</li></ul>
-    <p>I led our three-person capstone team for nine months, from choosing medical-grade parts to a working women's health device. I worked on the wiring and hardware, and wrote the firmware from scratch on a Nordic chip with Zephyr RTOS. It covers Bluetooth, sensors, low-power modes and data logging to flash.</p>
-    <p>The team also built the mobile app, the cloud backend and a dashboard for clinicians.</p>
-    <ul class="links"><li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7537401494199939072/">Read the post about the awards</a></li></ul>
+    <h2>I kept losing my keys, so I built a tracker</h2>
+    <p>findCrow started with Bluetooth, which could name the room but never the spot. So I rebuilt it on ultra-wideband radio, and now it draws my path as I walk around the living room.</p>
+    <p>Try both versions and see why I switched.</p>
+    <p class="go"><a href="findcrow.html">How I built findCrow</a></p>
    </div>
-  </article>
- </div>
-</section>
-
-<section class="crow" id="findcrow">
- <div class="wrap">
-  <h3 class="big">findCrow, because I kept losing my keys</h3>
-  <p class="meta">Personal project, December 2025 to now</p>
-  <p>UCI housing gave me card keys, and I kept misplacing them before class. I first built a <a href="https://github.com/deepanshutanwar/find-my-nfc">reminder that messages me on Telegram</a> when I leave my room. Then a friend asked if it could track things indoors.</p>
-  <div class="revs">
-   <div>
-    <img class="board" src="img/whiteboard-ble.jpg" width="823" height="652" loading="lazy" alt="Whiteboard floor plan with ESP32 boards placed in the living room, bedroom and washbasin, and a BLE beacon outside it">
-    <h4>First version: Bluetooth</h4>
-    <p>ESP32 nodes in each room listen for a beacon and send its signal strength to a Node.js server over MQTT. The dashboard shows which room the beacon is in, in under five seconds.</p>
-    <p>It never got better than the right room. I added nodes, averaging, filters and calibration, but walls and reflections make Bluetooth signal strength too noisy.</p>
-    <video controls preload="none" poster="img/demo-ble.jpg" aria-label="Demo of the Bluetooth version changing rooms on its dashboard"><source src="video/findcrow-ble.mp4" type="video/mp4"></video>
-    <ul class="links"><li><a href="https://github.com/deepanshutanwar/findCrow-BLE">Code on GitHub</a></li><li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7424167477896495106/">Post</a></li></ul>
+   <div class="demo">
+    <div class="modes" role="group" aria-label="Tracking method"><button type="button" id="mode-ble" data-set="ble" aria-pressed="true">Bluetooth</button><button type="button" id="mode-uwb" data-set="uwb" aria-pressed="false">Ultra-wideband</button></div>
+    <svg id="plan" viewBox="0 0 800 500" data-mode="ble" aria-label="Floor plan of a small home with a set of keys you can drag">
+     <defs><clipPath id="walls"><rect x="20" y="20" width="760" height="460"/></clipPath></defs>
+     <rect class="room" data-room="living room" x="20" y="20" width="440" height="460"/><rect class="room" data-room="bedroom" x="460" y="20" width="320" height="230"/><rect class="room" data-room="washbasin" x="460" y="250" width="320" height="230"/>
+     <g class="u" clip-path="url(#walls)"><circle class="ring" id="ring0" cx="400" cy="45" r="0"/><circle class="ring" id="ring1" cx="55" cy="445" r="0"/><circle class="ring" id="ring2" cx="745" cy="445" r="0"/></g>
+     <path class="wall" d="M20 20H780V480H20ZM460 20V150M460 205V320M460 375V480M460 250H780"/>
+     <text class="rn" x="240" y="455">Living room</text><text class="rn" x="560" y="225">Bedroom</text><text class="rn" x="560" y="455">Washbasin</text>
+     <g class="b"><rect class="node" x="104" y="84" width="32" height="52" rx="4"/><text class="v" data-rssi="living room" x="120" y="165"></text><rect class="node" x="694" y="54" width="32" height="52" rx="4"/><text class="v" data-rssi="bedroom" x="710" y="135"></text><rect class="node" x="694" y="374" width="32" height="52" rx="4"/><text class="v" data-rssi="washbasin" x="710" y="362"></text></g>
+     <g class="u"><rect class="node" x="374" y="29" width="52" height="32" rx="4"/><rect class="node" x="29" y="429" width="52" height="32" rx="4"/><rect class="node" x="719" y="429" width="52" height="32" rx="4"/><polyline id="trail"/><circle id="est" r="11"/></g>
+     <g id="key" tabindex="0" role="button" aria-label="Keys. Use the arrow keys to move them."><circle class="hit" r="44"/><circle class="disc" r="25"/><path d="M-13 0a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0M0 0H14V6M8 0V5"/></g>
+    </svg>
+    <p id="readout">Bluetooth says: living room.</p>
+    <p class="note">Drag the keys, or click anywhere. This is a simplified simulation with made-up noise. The real system is in the videos.</p>
    </div>
-   <div>
-    <img class="board" src="img/whiteboard-uwb.jpg" width="844" height="697" loading="lazy" alt="Whiteboard marked Indoor Tracking System Rev 2, with three pink UWB boards as nodes and one as the beacon">
-    <h4>Second version: ultra-wideband</h4>
-    <p>So I changed the radio. Three fixed anchors time how long a signal takes to reach the tag, and trilateration turns those distances into a position.</p>
-    <p>Smoothing on the tag and a Kalman filter in the Python viewer steady the result. It draws my path live as I walk around the living room.</p>
-    <video controls preload="none" poster="img/demo-uwb.jpg" aria-label="Demo of the UWB version tracing a path while Deepanshu walks around his living room"><source src="video/findcrow-uwb.mp4" type="video/mp4"></video>
-    <ul class="links"><li><a href="https://github.com/deepanshutanwar/findCrow2.0-UWB">Code on GitHub</a></li><li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7467111505944158208/">Post</a></li></ul>
-   </div>
-  </div>
-  <div class="next">
-   <img src="img/tag.jpg" width="800" height="600" loading="lazy" alt="Nordic nRF54L15 tag next to a US quarter, nearly the same size">
-   <p><strong>What's next:</strong> a Nordic nRF54L15 tag, about the size of a quarter. I want it to work out for itself whether it's sitting still, being carried or being shaken. <a href="https://www.linkedin.com/feed/update/urn:li:activity:7515474116099887104/">Read the post</a></p>
   </div>
  </div>
 </section>
 
 <section>
+ <div class="wrap lead-project">
+  <figure>
+   <img src="img/award-team.jpg" width="800" height="661" loading="lazy" alt="Deepanshu, Shannon Moreno and Shubham Kanhere in front of their poster, holding the lit-up device prototype, the tablet app and a charging case">
+   <figcaption>Me, Shannon Moreno and Shubham Kanhere with the prototype and its app.</figcaption>
+  </figure>
+  <div>
+   <h2>A medical device, from idea to working prototype</h2>
+   <ul class="awards"><li><strong>1st place</strong>, People's Choice Award</li><li><strong>2nd place</strong>, Best Project Award</li></ul>
+   <p>I led the team building a wireless women's health device with Cern Device. I wrote the firmware from scratch on a Nordic chip with Zephyr, and designed the low-power system and charging.</p>
+   <p class="go"><a href="cern-device.html">How we built it</a></p>
+  </div>
+ </div>
+</section>
+
+<section class="ink">
+ <div class="wrap lead-project flip">
+  <div>
+   <h2>A robot that plans its own route</h2>
+   <p>Give it a destination and it finds a way around the obstacles, then drives there and corrects itself 20 times a second. I wrote the path planner, the controller and the node that ties them together.</p>
+   <p class="go"><a href="nav-stack.html">How it finds its way</a></p>
+  </div>
+  <figure><div class="clip "><video class="loop" muted loop playsinline preload="metadata" width="720" height="540" poster="clips/nav.jpg" aria-label="Simulated robot driving between nine round pillars to its goal"><source src="clips/nav.mp4" type="video/mp4"></video></div><figcaption>TurtleBot3 in the Gazebo simulator, six times real speed.</figcaption></figure>
+ </div>
+</section>
+
+<section>
  <div class="wrap">
+  <h2>More things I've made</h2>
   <div class="grid">
    <article>
-    <img class="pic" src="img/drone.jpg" width="768" height="1024" loading="lazy" alt="Close view of the hand-built quadcopter with bright green propellers">
+    <div class="clip pic"><video class="loop" muted loop playsinline preload="metadata" width="720" height="540" poster="clips/drone.jpg" aria-label="Our drone hovering above the ground at night"><source src="clips/drone.mp4" type="video/mp4"></video></div>
     <h3>A drone from scratch</h3>
     <p class="meta">UCI drone course with Professor Peter Burke, fall 2026</p>
-    <p>Weeks of soldering, tweaking firmware and trying not to break the propellers, with Shaurya Sharma, Shannon Moreno and Pranav Upadhyay. It made its first flight in November.</p>
-    <ul class="links"><li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7528172796221317120/">Watch the first flight</a></li></ul>
+    <p>Weeks of soldering, tweaking firmware and trying not to break the propellers, with Shaurya Sharma, Shannon Moreno and Pranav Upadhyay. I had never flown one before. This is its first flight.</p>
+    <ul class="links"><li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7528172796221317120/">Post</a></li></ul>
    </article>
    <article>
-    <img class="pic" src="img/nav.jpg" width="722" height="360" loading="lazy" alt="Gazebo simulation of a TurtleBot3 among a grid of round obstacles">
-    <h3>A robot that plans its own route</h3>
-    <p class="meta">ROS, Gazebo and Python, May 2026</p>
-    <p>Give a simulated TurtleBot3 a destination and it finds a path around the obstacles with an RRT planner, then follows it with a PID controller that keeps correcting from odometry.</p>
-    <ul class="links"><li><a href="https://youtu.be/CP9u6fk73YQ">Video</a></li><li><a href="https://github.com/deepanshutanwar/autonomous-nav-stack">Code</a></li><li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7462203104105496578/">Post</a></li></ul>
+    <div class="clip pic"><video class="loop" muted loop playsinline preload="metadata" width="720" height="540" poster="clips/cat.jpg" aria-label="Cartoon cat faces covering four people on camera"><source src="clips/cat.mp4" type="video/mp4"></video></div>
+    <h3>Cat My Face</h3>
+    <p class="meta">OpenCV on a Raspberry Pi 5, fall 2025</p>
+    <p>It finds every face on camera and puts a cat on it, live and fully offline. Made with Varsha Venkatesh, Pranav Upadhyay and Hanish Mandhadi Kishan.</p>
+    <ul class="links"><li><a href="https://github.com/deepanshutanwar/cat-my-face">Code</a></li><li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7416557332572168192/">Post</a></li></ul>
    </article>
    <article>
     <img class="pic" src="img/gecko.jpg" width="800" height="600" loading="lazy" alt="Silicon Labs EFM32 Giant Gecko board resting on its box, plugged in over USB">
     <h3>A neural network on a microcontroller</h3>
     <p class="meta">MATLAB and C on an EFM32 Giant Gecko, March 2026</p>
-    <p>A digit classifier, trained in MATLAB to 99.68% validation accuracy, running on a Cortex-M3 with 128 KB of RAM. It uses about 87 KB of that, 96 KB of flash and 39.6 mW on average.</p>
+    <p>A digit classifier with 99.68% validation accuracy, running on a Cortex-M3 with 128 KB of RAM. It uses 87 KB of that, about 96 KB of flash, and 39.6 mW on average.</p>
     <ul class="links"><li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7436835953509429248/">Post</a></li></ul>
    </article>
    <article>
-    <video class="pic" controls preload="none" poster="img/cat.jpg" aria-label="Demo of cartoon cat faces following four people on camera"><source src="video/cat-my-face.mp4" type="video/mp4"></video>
-    <h3>Cat My Face</h3>
-    <p class="meta">OpenCV on a Raspberry Pi 5, fall 2025</p>
-    <p>It finds every face on camera and puts a cat on it, live and fully offline. A course project with Varsha Venkatesh, Pranav Upadhyay and Hanish Mandhadi Kishan, and my first time using OpenCV.</p>
-    <ul class="links"><li><a href="https://github.com/deepanshutanwar/cat-my-face">Code</a></li><li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7416557332572168192/">Post</a></li></ul>
+    <div class="clip pic"><video class="loop" muted loop playsinline preload="metadata" width="720" height="540" poster="clips/slam.jpg" aria-label="Robot exploring a simulated house while its map fills in"><source src="clips/slam.mp4" type="video/mp4"></video></div>
+    <h3>A robot that maps a house</h3>
+    <p class="meta">ROS, Gmapping and RViz, May 2026</p>
+    <p>It explores on its own with LiDAR and wheel encoders, builds the map as it goes, then uses that map to navigate. Shown at five times real speed.</p>
+    <ul class="links"><li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7464740250649534464/">Post</a></li></ul>
    </article>
    <article>
     <img class="pic" src="img/swarm.jpg" width="1200" height="830" loading="lazy" alt="Smart Swarm web dashboard with charts of the light sensor readings">
     <h3>Smart Swarm</h3>
     <p class="meta">ESP32 and Raspberry Pi, November 2025</p>
-    <p>A group of identical ESP32s that elect their own leader: whichever one sees the most light. The leader reports to a Raspberry Pi, which logs everything and serves a live dashboard.</p>
+    <p>Identical ESP32s that elect their own leader: whichever one sees the most light. The leader reports to a Raspberry Pi, which logs everything and serves a live dashboard.</p>
     <ul class="links"><li><a href="https://github.com/deepanshutanwar/smart-swarm-esp32-rpi">Code</a></li><li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7419094047530721280/">Post</a></li></ul>
    </article>
    <article>
@@ -153,7 +161,7 @@
  </div>
 </section>
 
-<section id="experience" style="padding-top:0">
+<section class="crow" id="experience">
  <div class="wrap">
   <div class="head"><h2>Experience</h2></div>
   <div class="exp">
@@ -172,13 +180,13 @@
     <p class="role">Graduate student researcher and grader</p>
     <ul><li>Developed an autonomous indoor rover in the IASL Lab that combines 360° LiDAR, an RGB camera, an IMU and wheel encoders for mapping, localization and motion planning.</li><li>Graded Advanced C Programming, the C software engineering project course, and Electronics 1.</li></ul>
     <p class="used"><strong>Worked with:</strong> ROS 2, NVIDIA Jetson Xavier, SLAM, Python, Linux</p></div></article>
-   <article class="job"><div class="when">Oct 2023 to Jul 2025<br>India</div><div>
+   <article class="job" id="valetez"><div class="when">Oct 2023 to Jul 2025<br>India</div><div>
     <h3>ValetEZ</h3>
     <p class="role">Embedded software engineer</p>
     <p>Smart parking and EV charging products, from concept to live sites.</p>
     <ul><li><strong>Cut the crash rate from 47% to 2%</strong> across more than 100 deployed sites handling over 10,000 transactions a day.</li><li>Built ESP32 parking sensors on a Wi-Fi mesh that watch 100+ slots in real time and cut wiring and infrastructure costs by 60%.</li><li>Added over-the-air updates and MQTT control to NFC and RFID readers, LED panels and EV chargers (1.1, 3.3 and 7.2 kW).</li><li>Wrote closed-loop motor control for automated boom barriers, with RF control for when the site is offline.</li><li>Brought up custom ESP32 boards and debugged them with JTAG, logic analyzers and oscilloscopes.</li><li>Traced crashes in six NFC readers that never failed on the bench to Wi-Fi drops that let SD card reads and writes overlap. One shared semaphore fixed it.</li></ul>
     <p class="used"><strong>Worked with:</strong> ESP32, Wi-Fi mesh, MQTT, OTA, SQLite, RFID/NFC, JTAG</p></div></article>
-   <article class="job"><div class="when">Jul 2021 to Oct 2023<br>India</div><div>
+   <article class="job" id="loconav"><div class="when">Jul 2021 to Oct 2023<br>India</div><div>
     <h3>LocoNav</h3>
     <p class="role">Hardware IoT consultant, then IoT solution engineer</p>
     <p>Hardware for a vehicle tracking platform.</p>
@@ -188,7 +196,11 @@
     <h3>Internships</h3>
     <ul><li><strong>Maharaja Agrasen Institute of Technology:</strong> research assistant on the women's safety device, which led to the IEEE paper.</li><li><strong>Envoys Electronics:</strong> microcontrollers and sensors in traffic signals and speed and red-light cameras.</li><li><strong>Bharat Heavy Electricals (BHEL):</strong> control scheme design for a thermal power plant.</li><li><strong>Kyrion Technologies:</strong> Arduino and NodeMCU projects with sensors, motors and Wi-Fi.</li></ul></div></article>
   </div>
+ </div>
+</section>
 
+<section>
+ <div class="wrap">
   <div class="skills" id="skills">
    <h2>Skills</h2>
    <dl>
@@ -242,5 +254,6 @@
   <p class="small">Deepanshu Tanwar, Irvine, California</p>
  </div>
 </footer>
+<script src="findcrow.js?v=3"></script>
 </body>
 </html>

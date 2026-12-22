@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A robot that plans its own route</title>
+<meta name="description" content="How Deepanshu Tanwar built an autonomous navigation stack in ROS with an RRT planner and PID control.">
+<link rel="canonical" href="https://deepanshutanwar.github.io/nav-stack.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://deepanshutanwar.github.io/nav-stack.html">
+<meta property="og:title" content="A robot that plans its own route">
+<meta property="og:description" content="How Deepanshu Tanwar built an autonomous navigation stack in ROS with an RRT planner and PID control.">
+<meta property="og:image" content="https://deepanshutanwar.github.io/clips/nav.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#8f1620">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=3">
+<script src="site.js?v=3" defer></script>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the story</a>
+<header class="bar"><div class="wrap">
+ <a class="name" href="index.html">Deepanshu Tanwar</a>
+ <nav aria-label="Main"><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#skills">Skills</a><a href="index.html#posts">Posts</a><a href="index.html#contact">Contact</a></nav>
+ <a class="cv" href="Deepanshu_Tanwar_Resume.pdf" download>Resume</a>
+</div></header>
+
+<main>
+<section class="case-top"><div class="wrap">
+ <h1>A robot that plans its own route</h1>
+ <p class="lead">Type in a destination. The robot finds a path around the obstacles and drives it, correcting itself 20 times a second.</p>
+ <dl class="facts"><div><dt>What I did</dt><dd>Planner, coordinator and controller nodes</dd></div><div><dt>When</dt><dd>May 2026, for my autonomous systems course</dd></div><div><dt>Built with</dt><dd>ROS Noetic, Python, Gazebo, TurtleBot3</dd></div></dl>
+</div></section>
+<div id="story">
+<section class="tight"><div class="wrap two"><div><div class="clip "><video class="loop" muted loop playsinline preload="metadata" width="720" height="540" poster="clips/nav.jpg" aria-label="Simulated robot driving between nine round pillars to its goal"><source src="clips/nav.mp4" type="video/mp4"></video></div><p class="cap">The robot is the small dark shape. Six times real speed.</p></div><div><p class="big">It sounds simple: give the robot a destination and let it go.</p><p>But Gazebo simulates physics. Wheels slip, the robot has inertia and its position estimate is noisy. Following a planned path blindly doesn't work, so it has to keep checking where it really is.</p><ul class="links"><li><a href="https://youtu.be/CP9u6fk73YQ">Full video</a></li><li><a href="https://github.com/deepanshutanwar/autonomous-nav-stack">Code</a></li><li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7462203104105496578/">Post</a></li></ul></div></div></section><section class="crow"><div class="wrap"><h2>How it fits together</h2>
+<ol class="flow"><li><strong>Motion planner</strong><span>Takes the goal, asks for a path, hands out waypoints</span></li><li><strong>RRT planner</strong><span>Searches the map for a clear path</span></li><li><strong>PID controller</strong><span>Turns the next waypoint into wheel speeds</span></li><li><strong>Gazebo</strong><span>Moves the robot and reports its position back</span></li></ol><p>Each one is a separate ROS node, so I could test and tune them one at a time.</p>
+</div></section>
+<section class=""><div class="wrap"><h2>Finding a path</h2>
+<div class="two"><div><p>The planner grows a tree of possible moves from the robot, in small random steps, until one branch reaches the goal. Any step that would cross an obstacle is thrown away.</p></div><div><dl class="spec one"><div><dt>10,000 tries</dt><dd>before it gives up.</dd></div><div><dt>1 in 10</dt><dd>steps aims straight at the goal, so the tree doesn't wander forever.</dd></div></dl></div></div>
+</div></section>
+<section class="crow"><div class="wrap"><h2>Staying on it</h2>
+<div class="two"><div><p>Two PID controllers run together: one steers, one sets the speed. The speed is scaled by how well the robot is facing its target, so it turns first instead of swinging wide.</p><p>The steering gains are 3.0, 0.002 and 0.8. The speed gains are gentler: 0.8, 0.001 and 0.15, capped at 0.2 m/s.</p></div><div><dl class="spec one"><div><dt>20 Hz</dt><dd>control loop.</dd></div><div><dt>5 cm and 0.05 rad</dt><dd>how close it must get before a pose counts as reached.</dd></div><div><dt>30 cm</dt><dd>how close to a waypoint before it moves on to the next.</dd></div></dl></div></div>
+</div></section>
+<section class=""><div class="wrap"><h2>Before and after</h2>
+<div class="two"><div><p><strong>Before:</strong> I started in April with a <a href="https://github.com/deepanshutanwar/ros-turtlesim-motion-control">turtle that steers itself to a point</a>, then <a href="https://github.com/deepanshutanwar/ros-turtlebot3-pid-motion-planning">PID control on a TurtleBot3</a>.</p><p><strong>After:</strong> the robot maps a house it has never seen, then navigates with the map it made. <a href="https://www.linkedin.com/feed/update/urn:li:activity:7464740250649534464/">Read the post</a></p></div><div><div class="clip "><video class="loop" muted loop playsinline preload="metadata" width="720" height="468" poster="clips/slam.jpg" aria-label="Robot exploring a simulated house while its map fills in"><source src="clips/slam.mp4" type="video/mp4"></video></div></div></div>
+</div></section>
+
+</div>
+<section class="next-up"><div class="wrap"><p>Next project</p><a href="findcrow.html">findCrow, an indoor tracker</a></div></section>
+</main>
+<footer><div class="wrap"><p>I'm looking for full-time work in embedded software, firmware or hardware-software integration.</p>
+<div class="btns"><a href="https://www.linkedin.com/in/deepanshu-tanwar-b96896194/">Message me on LinkedIn</a><a href="Deepanshu_Tanwar_Resume.pdf" download>Download my resume</a></div></div></footer>
+</body>
+</html>
